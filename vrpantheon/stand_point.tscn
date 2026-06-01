@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dsnu5moxi7cax"]
+
+[ext_resource type="Script" uid="uid://basf6hihbqa6l" path="res://stand_point.gd" id="1_8efqu"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qcfi0"]
+height = 1.3791351
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8efqu"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0.58945787, 0.8691683, 0.5019608)
+emission_enabled = true
+emission = Color(0.28402337, 0.50155884, 1, 1)
+emission_energy_multiplier = 1.56
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lfh8i"]
+
+[node name="StandPoint" type="Area3D" unique_id=2070831515 groups=["SP", "StandPoint"]]
+script = ExtResource("1_8efqu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=882652271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6696701, 0)
+shape = SubResource("CylinderShape3D_qcfi0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1115161105]
+transform = Transform3D(1, 0, 0, 0, 0.7643916, 0, 0, 0, 1, 0, 0.6009445, 0)
+material_override = SubResource("StandardMaterial3D_8efqu")
+mesh = SubResource("CylinderMesh_lfh8i")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1180007246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66030335, 0)
+light_color = Color(0, 0.67060506, 0.9865454, 1)
+light_energy = 3.0
+omni_range = 2.6048284
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1266431113]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 0.4121871, -0.15739965)
+text = "asdff"

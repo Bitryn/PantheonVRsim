@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://08u5v3d6qt5p"]
+
+[ext_resource type="Script" uid="uid://lcq4ecb8kqps" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Material" uid="uid://dpk2mocp02mdp" path="res://shader/inactive.tres" id="2_onrkg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4flbx"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9756647, 1.347661e-06, 3.85046e-07, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_sh265"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_onrkg"]
+size = Vector3(1, 1, 22.725145)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_i3pqv"]
+radial_segments = 8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4flbx"]
+size = Vector3(1, 1, 62.348633)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hqtel"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0.4992646, 0, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_sh265"]
+inner_radius = 0.418
+outer_radius = 0.488
+rings = 16
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_sweqy"]
+
+[node name="Player" type="XROrigin3D" unique_id=268291124]
+script = ExtResource("1_4flbx")
+
+[node name="Camera" type="XRCamera3D" parent="." unique_id=1910486417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="Lhand" type="XRController3D" parent="." unique_id=2093093668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -1.1201811)
+tracker = &"left_hand"
+
+[node name="handmesh" type="MeshInstance3D" parent="Lhand" unique_id=179288415]
+transform = Transform3D(0.17714234, 0, 0, 0, 0.17714234, 0, 0, 0, 0.32064342, 0, 0, 0.15)
+material_override = SubResource("StandardMaterial3D_4flbx")
+mesh = SubResource("PrismMesh_sh265")
+
+[node name="Ltoucher" type="Area3D" parent="Lhand" unique_id=193456047]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lhand/Ltoucher" unique_id=961002952]
+transform = Transform3D(0.024885554, 0, 0, 0, 0.024885554, 0, 0, 0, 0.067086555, 0, 0, -0.8191718)
+shape = SubResource("BoxShape3D_onrkg")
+
+[node name="Mesh" type="MeshInstance3D" parent="Lhand/Ltoucher" unique_id=1983795816]
+transform = Transform3D(0.01713409, 0, 0, 0, -2.5590209e-08, -0.017134085, 0, 0.58543575, -7.4895473e-10, 0, 0, -0.9909754)
+material_override = ExtResource("2_onrkg")
+mesh = SubResource("CylinderMesh_i3pqv")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lhand/Ltoucher" unique_id=83735243]
+transform = Transform3D(0.017134089, 0, 0, 0, 0.7783381, 0, 0, 0, 0.017134087, 0, -0.74500203, -1.5854697)
+mesh = SubResource("CylinderMesh_i3pqv")
+
+[node name="Ljumper" type="Area3D" parent="Lhand" unique_id=413554783]
+
+[node name="pointer" type="MeshInstance3D" parent="Lhand/Ljumper" unique_id=767993778]
+transform = Transform3D(0.01713409, 0, 0, 0, -3.5923147e-08, -0.01713408, 0, 0.8218259, -7.489545e-10, 0, 0, -2.924759)
+material_override = ExtResource("2_onrkg")
+mesh = SubResource("CylinderMesh_i3pqv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lhand/Ljumper" unique_id=1617015788]
+transform = Transform3D(0.036883686, 0, 0, 0, 0.036883686, 0, 0, 0, 0.036883686, 0, 0, -2.597803)
+shape = SubResource("BoxShape3D_4flbx")
+
+[node name="Rhand" type="XRController3D" parent="." unique_id=1929671941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -1.1201811)
+tracker = &"right_hand"
+
+[node name="handmesh" type="MeshInstance3D" parent="Rhand" unique_id=2047479405]
+transform = Transform3D(0.17714234, 0, 0, 0, 0.17714234, 0, 0, 0, 0.32064342, 0, 0, 0.15)
+material_override = SubResource("StandardMaterial3D_hqtel")
+mesh = SubResource("PrismMesh_sh265")
+
+[node name="Rtoucher" type="Area3D" parent="Rhand" unique_id=1973087273]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rhand/Rtoucher" unique_id=1054861084]
+transform = Transform3D(0.024885554, 0, 0, 0, 0.024885554, 0, 0, 0, 0.067086555, 0, 0, -0.8191718)
+shape = SubResource("BoxShape3D_onrkg")
+
+[node name="Mesh" type="MeshInstance3D" parent="Rhand/Rtoucher" unique_id=1913120942]
+transform = Transform3D(0.01713409, 0, 0, 0, -2.5590209e-08, -0.017134085, 0, 0.58543575, -7.4895473e-10, 0, 0, -0.9909754)
+material_override = ExtResource("2_onrkg")
+mesh = SubResource("CylinderMesh_i3pqv")
+
+[node name="Rjumper" type="Area3D" parent="Rhand" unique_id=186239310]
+
+[node name="pointer" type="MeshInstance3D" parent="Rhand/Rjumper" unique_id=1699603815]
+transform = Transform3D(0.01713409, 0, 0, 0, -3.5923147e-08, -0.01713408, 0, 0.8218259, -7.489545e-10, 0, 0, -2.924759)
+material_override = ExtResource("2_onrkg")
+mesh = SubResource("CylinderMesh_i3pqv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rhand/Rjumper" unique_id=1190647082]
+transform = Transform3D(0.036883686, 0, 0, 0, 0.036883686, 0, 0, 0, 0.036883686, 0, 0, -2.597803)
+shape = SubResource("BoxShape3D_4flbx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=859958991]
+mesh = SubResource("TorusMesh_sh265")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1116854502]
+transform = Transform3D(0.12163353, 0, 0, 0, 0.12163353, 0, 0, 0, 0.47203082, 0, 0, -0.43569583)
+mesh = SubResource("BoxMesh_sweqy")
+
+[node name="anim" type="AnimationPlayer" parent="." unique_id=2052001937]
+
+[node name="debug" type="Label" parent="." unique_id=1418561187]
+offset_left = 66.0
+offset_top = 33.0
+offset_right = 401.0
+offset_bottom = 108.0
+text = "sgvniunviswv
+INssF88
+SDasdkkkb"
+
+[connection signal="button_pressed" from="Lhand" to="." method="_on_lhand_button_pressed"]
+[connection signal="button_released" from="Lhand" to="." method="_on_lhand_button_released"]
+[connection signal="area_entered" from="Lhand/Ltoucher" to="." method="_on_ltoucher_area_entered"]
+[connection signal="area_exited" from="Lhand/Ltoucher" to="." method="_on_ltoucher_area_exited"]
+[connection signal="area_entered" from="Lhand/Ljumper" to="." method="_on_ljumper_area_entered"]
+[connection signal="area_exited" from="Lhand/Ljumper" to="." method="_on_ljumper_area_exited"]
+[connection signal="button_pressed" from="Rhand" to="." method="_on_rhand_button_pressed"]
+[connection signal="button_released" from="Rhand" to="." method="_on_rhand_button_released"]
+[connection signal="area_entered" from="Rhand/Rtoucher" to="." method="_on_rtoucher_area_entered"]
+[connection signal="area_exited" from="Rhand/Rtoucher" to="." method="_on_rtoucher_area_exited"]
+[connection signal="area_entered" from="Rhand/Rjumper" to="." method="_on_rjumper_area_entered"]
+[connection signal="area_exited" from="Rhand/Rjumper" to="." method="_on_rjumper_area_exited"]

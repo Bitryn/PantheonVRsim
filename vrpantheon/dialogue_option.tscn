@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://dtfu6u68bjw2o"]
+
+[ext_resource type="Script" uid="uid://18efxrenby5e" path="res://dialogue_option.gd" id="1_vfahd"]
+[ext_resource type="Texture2D" uid="uid://br4o4ytlg0ntj" path="res://images/circle64.png" id="1_xqwxc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vfahd"]
+size = Vector3(1, 1, 0.04248047)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfej4"]
+render_priority = 1
+transparency = 1
+blend_mode = 1
+albedo_color = Color(1, 1, 1, 0.45490196)
+albedo_texture = ExtResource("1_xqwxc")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vfahd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xqwxc"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.41568628)
+
+[sub_resource type="Curve" id="Curve_vfahd"]
+_data = [Vector2(0, 0.01556015), 0.0, 0.0, 0, 0, Vector2(0.20266667, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.0020747185), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_wfej4"]
+curve = SubResource("Curve_vfahd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tjnbh"]
+spread = 180.0
+initial_velocity_min = 0.84999996
+initial_velocity_max = 0.84999996
+gravity = Vector3(0, 0, 0)
+damping_min = 1.5000001
+damping_max = 1.5000001
+scale_min = 0.14999999
+scale_max = 0.14999999
+scale_curve = SubResource("CurveTexture_wfej4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yn4vj"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.49803922, 0.47843137, 0.7882353)
+emission_enabled = true
+emission = Color(1, 0.58883893, 0.67102104, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_em264"]
+material = SubResource("StandardMaterial3D_yn4vj")
+size = Vector3(0.2, 0.2, 0.1)
+
+[node name="DialogueOption" type="Area3D" unique_id=1184410423 groups=["Option", "Touch"]]
+script = ExtResource("1_vfahd")
+
+[node name="coll" type="CollisionShape3D" parent="." unique_id=1359215777]
+transform = Transform3D(0.17, 0, 0, 0, 0.17, 0, 0, 0, 0.17, -0.35267252, 0, 0.03765823)
+shape = SubResource("BoxShape3D_vfahd")
+
+[node name="r" type="MeshInstance3D" parent="." unique_id=1741583205]
+transform = Transform3D(0.12, 0, 0, 0, -5.2453664e-09, -0.12, 0, 0.12, -5.2453664e-09, -0.35169178, 0, 0.015955152)
+material_override = SubResource("StandardMaterial3D_wfej4")
+mesh = SubResource("PlaneMesh_vfahd")
+
+[node name="r2" type="MeshInstance3D" parent="." unique_id=196170578]
+transform = Transform3D(0.12, 0, 0, 0, -5.2453664e-09, -0.12, 0, 0.12, -5.2453664e-09, -0.35169178, 0, 0.020524574)
+material_override = SubResource("StandardMaterial3D_wfej4")
+mesh = SubResource("PlaneMesh_vfahd")
+
+[node name="r3" type="MeshInstance3D" parent="." unique_id=497108496]
+transform = Transform3D(0.12, 0, 0, 0, -5.2453664e-09, -0.12, 0, 0.12, -5.2453664e-09, -0.35169178, 0, 0.024594361)
+material_override = SubResource("StandardMaterial3D_wfej4")
+mesh = SubResource("PlaneMesh_vfahd")
+
+[node name="bg" type="MeshInstance3D" parent="." unique_id=936184127]
+transform = Transform3D(0.756, 0, 0, 0, -5.944749e-09, -0.136, 0, 0.136, -5.944749e-09, 0.22243534, 0, 0.010585202)
+material_override = SubResource("StandardMaterial3D_xqwxc")
+mesh = SubResource("PlaneMesh_vfahd")
+
+[node name="L" type="Label3D" parent="." unique_id=825172911]
+transform = Transform3D(0.32, 0, 0, 0, 0.32, 0, 0, 0, 0.32, 0.35060197, 0, 0.011069337)
+double_sided = false
+render_priority = 2
+text = "a sfs dfsdf sdfhh hhGon sd nf jksd f ba obn a oeg oa ierng FGjsi udbv ggg28 934 755 udbv ggg28 934 755 udbv ggg28 934 755"
+autowrap_mode = 2
+width = 670.0
+
+[node name="particles" type="GPUParticles3D" parent="." unique_id=1269011338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3512238, 0, 0.02196756)
+emitting = false
+amount = 20
+lifetime = 0.8
+process_material = SubResource("ParticleProcessMaterial_tjnbh")
+draw_pass_1 = SubResource("BoxMesh_em264")
+
+[node name="GPUParticlesAttractorSphere3D" type="GPUParticlesAttractorSphere3D" parent="particles" unique_id=1539261795]
+strength = 4.0
+attenuation = 0.46651727
+radius = 0.111261874

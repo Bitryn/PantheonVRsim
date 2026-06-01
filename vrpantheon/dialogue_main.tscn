@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ogu81mnc4une"]
+
+[ext_resource type="PackedScene" uid="uid://dtfu6u68bjw2o" path="res://dialogue_option.tscn" id="1_5dphl"]
+[ext_resource type="Script" uid="uid://b0tubltkbfno1" path="res://dialogue_main.gd" id="1_sim8j"]
+[ext_resource type="Material" uid="uid://dpk2mocp02mdp" path="res://shader/inactive.tres" id="3_o1f8p"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xqwxc"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.6509804)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vfahd"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_sim8j"]
+
+[node name="DialogueMain" type="Node3D" unique_id=2069991584]
+script = ExtResource("1_sim8j")
+
+[node name="bg" type="MeshInstance3D" parent="." unique_id=2101796491]
+transform = Transform3D(1.355, 0, 0, 0, -1.2894859e-08, -1.13, 0, 0.295, -4.939387e-08, 0, 0.11558992, 0)
+material_override = SubResource("StandardMaterial3D_xqwxc")
+mesh = SubResource("PlaneMesh_vfahd")
+
+[node name="Big" type="Label3D" parent="." unique_id=615269145]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.6846498, 0.012512997)
+double_sided = false
+render_priority = 2
+text = "[you both are charmed by the qualities of orb, you dont see anything beyond it. It would all be romantical if not for the orbs indifference]"
+autowrap_mode = 2
+width = 700.0
+
+[node name="DialogueOption1" parent="." unique_id=1184410423 instance=ExtResource("1_5dphl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36706766, 0.11784881, 0.008039445)
+Num = 1
+
+[node name="DialogueOption2" parent="." unique_id=1663644146 instance=ExtResource("1_5dphl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01675579, -0.20494777, 0.008039445)
+Num = 2
+
+[node name="DialogueOption3" parent="." unique_id=907837011 instance=ExtResource("1_5dphl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36706766, -0.51529557, 0.008039445)
+Num = 3
+
+[node name="DialogueOption4" parent="." unique_id=1108079241 instance=ExtResource("1_5dphl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01675579, -0.8346315, 0.008039445)
+Num = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=305666795]
+transform = Transform3D(1, 0, 0, 0, 3.2108176, 0, 0, 0, 0.27414626, 0, 2.701343, -0.34994972)
+mesh = SubResource("PrismMesh_sim8j")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1823852782]
+transform = Transform3D(1, 0, 0, 0, 3.2108176, 0, 0, 0, 0.27414626, -2.3841858e-07, 5.185334, -0.48233256)
+material_override = ExtResource("3_o1f8p")
+mesh = SubResource("PrismMesh_sim8j")

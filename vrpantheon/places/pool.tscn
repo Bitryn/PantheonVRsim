@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dyvcg4ajjxb6e"]
+
+[ext_resource type="ArrayMesh" uid="uid://f644lk7da50a" path="res://models/Placeholder pool.obj" id="1_3omrj"]
+
+[node name="pool" type="Node3D" unique_id=2113359184]
+
+[node name="room" type="MeshInstance3D" parent="." unique_id=1000121570]
+mesh = ExtResource("1_3omrj")

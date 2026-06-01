@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://tvbtgkqk42ho"]
+
+[ext_resource type="Script" uid="uid://muxhbmem0tb3" path="res://dialogue.gd" id="1_kp46k"]
+[ext_resource type="PackedScene" uid="uid://c5v151yvu5pnm" path="res://Dialogue/d_node.tscn" id="2_oi3j2"]
+
+[node name="Dialogue" type="Node" unique_id=532740513]
+script = ExtResource("1_kp46k")
+
+[node name="JoeyOrb" type="Node" parent="." unique_id=591718053]
+
+[node name="00" parent="JoeyOrb" unique_id=180286221 instance=ExtResource("2_oi3j2")]
+text = "this one is the begining, not text itself"
+
+[node name="0" parent="JoeyOrb" unique_id=617510682 instance=ExtResource("2_oi3j2")]
+text = "Joey,joey look at this fucking orb!"
+
+[node name="a" parent="JoeyOrb" unique_id=599646633 instance=ExtResource("2_oi3j2")]
+text = "pretty... pretty cool orb i admit"
+
+[node name="0a" parent="JoeyOrb" unique_id=309872716 instance=ExtResource("2_oi3j2")]
+text = "Nifty, huh"
+
+[node name="aa" parent="JoeyOrb" unique_id=901979715 instance=ExtResource("2_oi3j2")]
+text = "Let's circleback"
+
+[node name="ab" parent="JoeyOrb" unique_id=456078483 instance=ExtResource("2_oi3j2")]
+text = "It's the same color as you... and everything else for that matter[End]"
+
+[node name="ac" parent="JoeyOrb" unique_id=175707260 instance=ExtResource("2_oi3j2")]
+text = "[if you were to ponder upon the orb...]"
+
+[node name="0ac" parent="JoeyOrb" unique_id=1828734285 instance=ExtResource("2_oi3j2")]
+text = "[you both are charmed by the qualities of orb, you      \\n       dont see anything beyond it. It would all be       \\n      romantical if not for the orbs indifference]"
+
+[node name="aca" parent="JoeyOrb" unique_id=1414546675 instance=ExtResource("2_oi3j2")]
+text = "[End the conversation]"
+
+[node name="b" parent="JoeyOrb" unique_id=2031399611 instance=ExtResource("2_oi3j2")]
+text = "I'm more worried about the weather"
+
+[node name="0b" parent="JoeyOrb" unique_id=714916799 instance=ExtResource("2_oi3j2")]
+text = "Which is?"
+
+[node name="ba" parent="JoeyOrb" unique_id=1624175045 instance=ExtResource("2_oi3j2")]
+text = "It's absent!!!"
+
+[node name="0ba" parent="JoeyOrb" unique_id=540247717 instance=ExtResource("2_oi3j2")]
+text = "Maybe, but maybe we can get different results if you venture beyond"
+
+[node name="baa" parent="JoeyOrb" unique_id=404232200 instance=ExtResource("2_oi3j2")]
+text = "And what was that supposed to mean?"
+
+[node name="0baa" parent="JoeyOrb" unique_id=198595795 instance=ExtResource("2_oi3j2")]
+text = "There is a stand point right behind me, in the wall, take it!"
+
+[node name="baaa" parent="JoeyOrb" unique_id=1395144589 instance=ExtResource("2_oi3j2")]
+text = "Ok..."
+
+[node name="c" parent="JoeyOrb" unique_id=1859687285 instance=ExtResource("2_oi3j2")]
+text = "There are more important matters at hand"
+
+[node name="0c" parent="JoeyOrb" unique_id=519639063 instance=ExtResource("2_oi3j2")]
+text = "What kind?"
+
+[node name="ca" parent="JoeyOrb" unique_id=487322899 instance=ExtResource("2_oi3j2")]
+text = "We are currently in a placeholder situation"
+
+[node name="0ca" parent="JoeyOrb" unique_id=822017387 instance=ExtResource("2_oi3j2")]
+text = "??"
+
+[node name="caa" parent="JoeyOrb" unique_id=2017498733 instance=ExtResource("2_oi3j2")]
+text = "Our chances of survival are tragically low"
+
+[node name="0caa" parent="JoeyOrb" unique_id=1933447221 instance=ExtResource("2_oi3j2")]
+text = "...And yet we live in longing..."
+
+[node name="caaa" parent="JoeyOrb" unique_id=2070617587 instance=ExtResource("2_oi3j2")]
+text = "And hope, we may still have that"
+
+[node name="cab" parent="JoeyOrb" unique_id=1222229607 instance=ExtResource("2_oi3j2")]
+text = "Our time is as short as can be"
+
+[node name="JoeyOrbDEEP" type="Node" parent="." unique_id=1831545785]
+
+[node name="0" parent="JoeyOrbDEEP" unique_id=452930309 instance=ExtResource("2_oi3j2")]
+
+[node name="a" parent="JoeyOrbDEEP" unique_id=143637694 instance=ExtResource("2_oi3j2")]
+text = "pretty... pretty cool orb i admit"
+
+[node name="0a" parent="JoeyOrbDEEP/a" unique_id=1382724185 instance=ExtResource("2_oi3j2")]
+
+[node name="aa" parent="JoeyOrbDEEP/a" unique_id=2020835719 instance=ExtResource("2_oi3j2")]
+
+[node name="ab" parent="JoeyOrbDEEP/a" unique_id=551425439 instance=ExtResource("2_oi3j2")]
+
+[node name="ac" parent="JoeyOrbDEEP/a" unique_id=443988641 instance=ExtResource("2_oi3j2")]
+
+[node name="0ac" parent="JoeyOrbDEEP/a/ac" unique_id=829030223 instance=ExtResource("2_oi3j2")]
+text = "[you both are charmed by the qualities of orb, you             dont see anything beyond it. It would all be             romantical if not for the orbs indifference]"
+
+[node name="aca" parent="JoeyOrbDEEP/a/ac" unique_id=897498402 instance=ExtResource("2_oi3j2")]
+
+[node name="b" parent="JoeyOrbDEEP" unique_id=1342302519 instance=ExtResource("2_oi3j2")]
+
+[node name="0b" parent="JoeyOrbDEEP/b" unique_id=504195070 instance=ExtResource("2_oi3j2")]
+
+[node name="ba" parent="JoeyOrbDEEP/b" unique_id=2126860293 instance=ExtResource("2_oi3j2")]
+
+[node name="0ba" parent="JoeyOrbDEEP/b/ba" unique_id=179592297 instance=ExtResource("2_oi3j2")]
+
+[node name="baa" parent="JoeyOrbDEEP/b/ba" unique_id=817830202 instance=ExtResource("2_oi3j2")]
+
+[node name="0baa" parent="JoeyOrbDEEP/b/ba/baa" unique_id=1498388392 instance=ExtResource("2_oi3j2")]
+
+[node name="baaa" parent="JoeyOrbDEEP/b/ba/baa" unique_id=1369142103 instance=ExtResource("2_oi3j2")]
+
+[node name="c" parent="JoeyOrbDEEP" unique_id=1811209315 instance=ExtResource("2_oi3j2")]
+
+[node name="0c" parent="JoeyOrbDEEP/c" unique_id=2114056416 instance=ExtResource("2_oi3j2")]
+
+[node name="ca" parent="JoeyOrbDEEP/c" unique_id=858080530 instance=ExtResource("2_oi3j2")]
+
+[node name="0ca" parent="JoeyOrbDEEP/c/ca" unique_id=680433426 instance=ExtResource("2_oi3j2")]
+
+[node name="caa" parent="JoeyOrbDEEP/c/ca" unique_id=892316745 instance=ExtResource("2_oi3j2")]
+
+[node name="0caa" parent="JoeyOrbDEEP/c/ca/caa" unique_id=1564088988 instance=ExtResource("2_oi3j2")]
+
+[node name="caaa" parent="JoeyOrbDEEP/c/ca/caa" unique_id=767528101 instance=ExtResource("2_oi3j2")]
+
+[node name="cab" parent="JoeyOrbDEEP/c/ca" unique_id=1456540820 instance=ExtResource("2_oi3j2")]

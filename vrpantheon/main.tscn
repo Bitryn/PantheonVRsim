@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dlo45g68ekyw0"]
+
+[ext_resource type="Script" uid="uid://bl4tbfa1qo1e6" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://08u5v3d6qt5p" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dyvcg4ajjxb6e" path="res://places/pool.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dsnu5moxi7cax" path="res://stand_point.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://ogu81mnc4une" path="res://dialogue_main.tscn" id="5_272bh"]
+[ext_resource type="Texture2D" uid="uid://b0bkuh3h5sh7e" path="res://images/controls instruction.png" id="5_lquwl"]
+[ext_resource type="ArrayMesh" uid="uid://8p8bjrcncoob" path="res://models/sitting.obj" id="6_7mycd"]
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 1
+background_color = Color(0.71468866, 0.4844784, 0.6379291, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.93333334)
+albedo_texture = ExtResource("5_lquwl")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_272bh"]
+
+[node name="main" type="Node3D" unique_id=169950175]
+script = ExtResource("1_0xm2m")
+
+[node name="Player" parent="." unique_id=268291124 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5612497, 9.536743e-07, 4.819477)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1282945543]
+environment = SubResource("Environment_0xm2m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1449700314]
+transform = Transform3D(0.32142293, 0.53014976, -0.78462005, 0, 0.8285884, 0.55985826, 0.9469358, -0.17995127, 0.26632732, 0, 4.4018373, 0)
+light_color = Color(1, 0.7106101, 0.4995581, 1)
+
+[node name="pool" parent="." unique_id=2113359184 instance=ExtResource("3_h2yge")]
+
+[node name="sPoints" type="Node3D" parent="." unique_id=508728691]
+
+[node name="StandPoint" parent="sPoints" unique_id=2070831515 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3397758, 0, 1.38848)
+
+[node name="StandPoint2" parent="sPoints" unique_id=998778757 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6325765, 0, -3.532637)
+
+[node name="StandPoint6" parent="sPoints" unique_id=1348074318 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6229386, 0, -4.011554)
+
+[node name="StandPoint7" parent="sPoints" unique_id=1357475320 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0869794, 0.57104397, 7.9644127)
+
+[node name="StandPoint8" parent="sPoints" unique_id=1306935126 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0869794, 2.2940338, 11.294039)
+
+[node name="StandPoint9" parent="sPoints" unique_id=432604063 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4838424, 2.4560483, 12.861091)
+
+[node name="StandPoint3" parent="sPoints" unique_id=311044191 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1689734, 0, 1.6339874)
+
+[node name="DialogueMain" parent="sPoints/StandPoint3" unique_id=2069991584 instance=ExtResource("5_272bh")]
+transform = Transform3D(0.7398659, 0, -0.6727544, 0, 1, 0, 0.6727544, 0, 0.7398659, 1.642087, 1.4111356, -1.1996118)
+CurrDialTree = "JoeyOrb"
+
+[node name="StandPoint4" parent="sPoints" unique_id=865677457 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2173095, 0, 4.5289006)
+
+[node name="StandPoint5" parent="sPoints" unique_id=1842437006 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11662239, -4.7683716e-07, 4.8710885)
+
+[node name="guide" type="MeshInstance3D" parent="." unique_id=605627192]
+transform = Transform3D(3, 0, 0, 0, -1.2678075, -2.718946, 0, 2.718946, -1.2678075, -0.85863006, 5.392692, -5.1812525)
+material_override = SubResource("StandardMaterial3D_7mycd")
+mesh = SubResource("PlaneMesh_272bh")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="guide" unique_id=1036369235]
+transform = Transform3D(0.3333333, 0, 0, 0, -0.13629074, 0.30419716, 0, -0.30419716, -0.13629074, 0, 1.7779953, -0.94253004)
+light_color = Color(0.6743523, 0.87768537, 0, 1)
+light_energy = 10.0
+spot_range = 8.04022
+spot_attenuation = -0.12
+spot_angle = 31.0636
+
+[node name="RingMaster" type="MeshInstance3D" parent="." unique_id=882100005]
+transform = Transform3D(-5.0531352e-09, -0.053643614, 0.11560226, -2.3448368e-09, 0.11560226, 0.053643614, -0.12744221, -2.1177688e-16, -5.5706764e-09, -6.3913164, -0.007885933, 0.5626068)
+mesh = ExtResource("6_7mycd")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cki1is5k7a2hw"]
+
+[ext_resource type="Script" uid="uid://br1se427a4m25" path="res://globsig.gd" id="1_hvk7r"]
+
+[node name="Globsig" type="Node" unique_id=1482504974]
+script = ExtResource("1_hvk7r")

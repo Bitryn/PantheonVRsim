@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bcj3o3h60xjhq"]
+
+[ext_resource type="Script" uid="uid://l3lmcjs1srvi" path="res://globvar.gd" id="1_kocru"]
+
+[node name="Globvar" type="Node" unique_id=281459252]
+script = ExtResource("1_kocru")
